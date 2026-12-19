@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">Nutrition studio</p><h1>Food Tracker</h1>
+      <p>Identify a food from a photo and estimate nutrients for your portion.</p></header>
+    <section class="panel">
+      <h2>1. Add a photo</h2>
+      <label class="file-label" for="photo">Choose a food photo</label>
+      <input id="photo" type="file" accept="image/*" capture="environment">
+      <img id="preview" alt="Selected food photo" hidden>
+      <button id="predict" disabled>Identify food</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+      <h2>2. Confirm your portion</h2>
+      <form id="portion-form">
+        <label for="food">Food</label><select id="food" required><option value="">Loading foods…</option></select>
+        <label for="grams">Edible portion in grams</label>
+        <input id="grams" type="number" min="0.1" max="5000" step="any" value="100" required>
+        <button type="submit">Calculate nutrients</button>
+      </form>
+    </section>
+    <section class="panel" id="results" hidden>
+      <h2>3. Nutrition estimate</h2><p id="portion-title"></p>
+      <h3>Macronutrients</h3><div id="macros" class="grid"></div>
+      <h3>Micronutrients</h3><div id="micros" class="grid"></div>
+      <p class="note">Values are estimates based on raw food reference data. Preparation and ingredients can change them.</p>
+    </section>
+  </main>
+</body>
+</html>
